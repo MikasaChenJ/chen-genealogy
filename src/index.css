@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #FAF7F2;
+  --bg-card: #FFFDF9;
+  --bg-subtle: #F3EDE2;
+  --ink-primary: #1F1C18;
+  --ink-secondary: #5C5549;
+  --ink-muted: #8A8173;
+  --seal-red: #9E2A2B;
+  --seal-red-hover: #811F20;
+  --celadon: #2E6F5E;
+  --border-sand: #E5DCC8;
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  font-size: 16px;
+  font-family: var(--font-sans);
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.elder-mode {
+  font-size: 20px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-paper);
+  background-image:
+    radial-gradient(at 15% 15%, rgba(158, 42, 43, 0.03) 0px, transparent 50%),
+    radial-gradient(at 85% 85%, rgba(46, 111, 94, 0.035) 0px, transparent 50%);
+}
+
+.font-serif-cn {
+  font-family: var(--font-serif);
+}
+
+/* 隐藏横向滚动条但保持可滑动 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 朱砂印章边框效果 */
+.seal-badge {
+  border: 1.5px solid var(--seal-red);
+  color: var(--seal-red);
+  background: rgba(158, 42, 43, 0.05);
+}
+
+/* 开场国风动画：朱砂落印 · 书扉对开 */
+@keyframes seal-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.15) rotate(-9deg);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(0.94) rotate(1.5deg);
+  }
+  80% {
+    transform: scale(1.03) rotate(-0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes seal-ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  25% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.35);
+  }
+}
+
+@keyframes title-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes title-reveal-wide {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.42em;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.14em;
+    transform: translateY(0);
+  }
+}
+
+@keyframes line-draw {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes door-left-open {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-104%);
+  }
+}
+
+@keyframes door-right-open {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(104%);
+  }
+}
+
+.animate-seal-stamp {
+  animation: seal-stamp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.animate-seal-ripple {
+  animation: seal-ripple 1.2s ease-out 0.46s both;
+}
+
+.animate-seal-ripple-2 {
+  animation: seal-ripple 1.3s ease-out 0.68s both;
+}
+
+.animate-title-reveal {
+  animation: title-reveal 0.55s ease-out both;
+}
+
+.animate-title-reveal-wide {
+  animation: title-reveal-wide 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-line-draw {
+  animation: line-draw 0.6s ease-out 0.1s both;
+}
+
+.animate-door-left-open {
+  animation: door-left-open 0.72s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.animate-door-right-open {
+  animation: door-right-open 0.72s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-seal-stamp,
+  .animate-seal-ripple,
+  .animate-seal-ripple-2,
+  .animate-title-reveal,
+  .animate-title-reveal-wide,
+  .animate-line-draw,
+  .animate-door-left-open,
+  .animate-door-right-open {
+    animation-duration: 0.2s !important;
+    animation-delay: 0s !important;
+  }
+}

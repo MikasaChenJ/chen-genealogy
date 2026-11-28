@@ -1,0 +1,12 @@
+# 原始 PDF 与明文族谱数据（严禁提交到 Git）
+*.pdf
+data_private/
+
+# 依赖与构建产物
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+*.log
+.env
+.env.*
