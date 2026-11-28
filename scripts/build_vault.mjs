@@ -25,7 +25,7 @@ const MAGIC = Buffer.from('CHEN', 'ascii')
 const VERSION = 1
 
 function generateStrongPassword() {
-  // 易读且高熵的强密码：Chen-YiMen-XXXX-XXXX-XXXX（约 72+ bits 熵）
+  // 易读且高熵的随机强密码（约 72+ bits 熵）
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'
   const seg = (len) => {
     const bytes = crypto.randomBytes(len)

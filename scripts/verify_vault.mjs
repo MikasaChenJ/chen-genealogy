@@ -98,7 +98,7 @@ async function main() {
   console.log('✓ 测试2通过: 错误密码被 AES-GCM 严格拒绝')
 
   // 测试 3：检查密文中不含明文姓名
-  const sampleNames = ['尽忠', '万福', '武强', '拥军', '建伟', '友谅', '福贵']
+  const sampleNames = ['友谅', '伯能', '福贵', '尽忠', '尽廉', '万魁', '尽节']
   for (const name of sampleNames) {
     if (buf.includes(Buffer.from(name, 'utf8'))) {
       throw new Error(`安全错误: 密文中发现明文 "${name}"!`)
